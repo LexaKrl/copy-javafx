@@ -2,6 +2,7 @@ package com.kirilin.tomatostrike.util;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import lombok.AllArgsConstructor;
 
@@ -16,6 +17,9 @@ public class SceneLoader {
             FXMLLoader fxmlLoader = new FXMLLoader(SceneLoader.class.getResource("/com/kirilin/tomatostrike/menu/menu.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
             scene.getStylesheets().add(Objects.requireNonNull(SceneLoader.class.getResource("/css/menu.css")).toExternalForm());
+
+            Image icon = new Image(Objects.requireNonNull(SceneLoader.class.getResource("/img/menu/tomato-strike-logo.png")).toExternalForm());
+            stage.getIcons().add(icon);
             stage.setTitle("Tomato Strike");
             stage.setScene(scene);
             stage.setResizable(false);
@@ -25,11 +29,10 @@ public class SceneLoader {
         }
     }
 
-    public static void loadSoloGame(Stage stage) throws IOException {
+    public static void loadMap(Stage stage, String map) throws IOException {
         try {
-            FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(("/com/kirilin/tomatostrike/map/1v1_dust.fxml")));
+            FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(map));
             Scene scene = new Scene(loader.load(), 1280, 720);
-            stage.setTitle("Tomato Strike");
             stage.setScene(scene);
             stage.setResizable(false);
             stage.show();
@@ -51,11 +54,11 @@ public class SceneLoader {
         }
     }
 
-    public static void loadFindGame(Stage stage) {
+
+    public static void loadWaitingRoom(Stage stage) {
         try {
-            FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(("/com/kirilin/tomatostrike/map/1v1_dust.fxml")));
+            FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(("/com/kirilin/tomatostrike/menu/waiting-room.fxml")));
             Scene scene = new Scene(loader.load(), 1280, 720);
-            stage.setTitle("Tomato Strike");
             stage.setScene(scene);
             stage.setResizable(false);
             stage.show();

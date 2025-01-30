@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
+
+<ScrollPane fx:id="scrollPane" onKeyPressed="#handleKeyPressed" onKeyReleased="#handleKeyReleased" prefHeight="4000.0" prefWidth="4000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kirilin.tomatostrike.controller.map.MapController">
+    <content>
+        <Pane fx:id="mapPane" onMouseMoved="#handleMouseMovement" prefHeight="4000" prefWidth="4000">
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutY="792.0" stroke="BLACK" strokeType="INSIDE" width="395.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="277.0" layoutY="1015.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="89.0" layoutX="795.0" layoutY="304.0" stroke="BLACK" strokeType="INSIDE" width="393.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="394.0" layoutX="795.0" stroke="#d11c1c" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="2.0" layoutY="1486.0" stroke="BLACK" strokeType="INSIDE" width="397.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="277.0" layoutY="854.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="1060.0" layoutY="778.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="1151.0" layoutY="733.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="100.0" layoutX="2958.0" layoutY="1165.0" stroke="BLACK" strokeType="INSIDE" width="533.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="74.0" layoutX="1594.0" layoutY="341.0" stroke="BLACK" strokeType="INSIDE" width="354.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="89.0" layoutX="1929.0" layoutY="345.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#879cae" height="89.0" layoutX="2675.0" layoutY="341.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="477.0" layoutX="1963.0" layoutY="326.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="100.0" layoutX="3488.0" layoutY="1164.0" stroke="BLACK" strokeType="INSIDE" width="486.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="477.0" layoutX="1963.0" layoutY="-12.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#879cae" height="89.0" layoutX="3541.0" layoutY="341.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#879cae" height="89.0" layoutX="3149.0" layoutY="341.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="135.0" layoutX="2938.0" layoutY="3093.0" stroke="BLACK" strokeType="INSIDE" width="902.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="1166.0" layoutX="3841.0" layoutY="2062.0" stroke="BLACK" strokeType="INSIDE" width="141.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="1601.0" layoutY="1200.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="1600.0" layoutY="1903.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="1885.0" layoutY="1204.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="1602.0" layoutY="1459.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="1885.0" layoutY="1895.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="2273.0" layoutY="1442.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="1616.0" layoutY="1205.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="477.0" layoutX="2273.0" layoutY="1196.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="386.0" layoutX="291.0" layoutY="1992.0" stroke="BLACK" strokeType="INSIDE" width="107.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="86.0" layoutX="25.0" layoutY="1989.0" stroke="BLACK" strokeType="INSIDE" width="371.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="89.0" layoutX="15.0" layoutY="2286.0" stroke="BLACK" strokeType="INSIDE" width="381.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="374.0" layoutX="277.0" layoutY="3209.0" stroke="BLACK" strokeType="INSIDE" width="108.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="136.0" layoutX="849.0" layoutY="2945.0" stroke="BLACK" strokeType="INSIDE" width="779.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="584.0" layoutX="1161.0" layoutY="1589.0" stroke="BLACK" strokeType="INSIDE" width="93.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="87.0" layoutX="1160.0" layoutY="1505.0" stroke="BLACK" strokeType="INSIDE" width="433.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="477.0" layoutX="2007.0" layoutY="2938.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3527.0" layoutY="2942.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="394.0" layoutX="1079.0" stroke="#d11c1c" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d11c1c" height="412.0" layoutX="1606.0" layoutY="3.0" stroke="BLACK" strokeType="INSIDE" width="56.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#879cae" height="89.0" layoutX="2767.0" layoutY="733.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#879cae" height="89.0" layoutX="2587.0" layoutY="733.0" stroke="BLACK" strokeType="INSIDE" width="483.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3680.0" layoutY="2939.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3687.0" layoutY="2786.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3683.0" layoutY="2064.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3624.0" layoutY="1879.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3802.0" layoutY="1895.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="3720.0" layoutY="1936.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="2722.0" layoutY="2079.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="2720.0" layoutY="1935.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="2867.0" layoutY="1921.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="97.0" layoutX="1218.0" layoutY="3587.0" stroke="BLACK" strokeType="INSIDE" width="395.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="128.0" layoutX="827.0" layoutY="3603.0" stroke="BLACK" strokeType="INSIDE" width="389.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="259.0" layoutX="828.0" layoutY="3731.0" stroke="BLACK" strokeType="INSIDE" width="95.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#662545" height="259.0" layoutX="1516.0" layoutY="3693.0" stroke="BLACK" strokeType="INSIDE" width="95.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="477.0" layoutX="2004.0" layoutY="3503.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="374.0" layoutX="279.0" layoutY="3585.0" stroke="BLACK" strokeType="INSIDE" width="108.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#38e47d" height="63.0" layoutX="-30.0" layoutY="3207.0" stroke="BLACK" strokeType="INSIDE" width="405.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="405.0" layoutY="3850.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="689.0" layoutY="3837.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="436.0" layoutY="3679.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="426.0" layoutY="3779.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="167.0" layoutY="3036.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="24.0" layoutY="3044.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="99.0" layoutY="3024.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="945.0" layoutY="2792.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="1098.0" layoutY="2777.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6d6c3e" height="134.0" layoutX="1011.0" layoutY="2772.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+            <ImageView fitHeight="4000.0" fitWidth="4000.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../../../../img/application/map.png" />
+                </image>
+            </ImageView>
+            <ImageView fx:id="player" fitHeight="150.0" fitWidth="200.0" layoutX="340.0" layoutY="187.0" pickOnBounds="true" preserveRatio="true" rotate="180.0">
+                <image>
+                    <Image url="@../../../../img/application/CT.png" />
+                </image>
+            </ImageView>
+         <Pane fx:id="ctSpawn" layoutX="305.0" layoutY="155.0" prefHeight="200.0" prefWidth="200.0" />
+         <Pane fx:id="TSpawn" layoutX="3414.0" layoutY="3713.0" prefHeight="200.0" prefWidth="200.0" />
+        </Pane>
+    </content>
+</ScrollPane>

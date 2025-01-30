@@ -25,7 +25,7 @@ public class MenuController {
     private ImageView background;
 
     @FXML
-    private Button findGameBtn;
+    private Button waitingRoomBtn;
 
     @FXML
     private Button nothingBtn;
@@ -34,8 +34,8 @@ public class MenuController {
     private Button settingBtn;
 
     @FXML
-    void findGameStart(ActionEvent event) {
-        SceneLoader.loadFindGame((Stage)((Node) event.getSource()).getScene().getWindow());
+    void switchWaitingRoom(ActionEvent event) {
+        SceneLoader.loadWaitingRoom((Stage)((Node) event.getSource()).getScene().getWindow());
     }
 
     @FXML
@@ -45,7 +45,7 @@ public class MenuController {
 
     @FXML
     void soloGameStart(ActionEvent event) throws IOException {
-        SceneLoader.loadSoloGame((Stage)((Node) event.getSource()).getScene().getWindow());
+        SceneLoader.loadMap((Stage)((Node) event.getSource()).getScene().getWindow(), "/com/kirilin/tomatostrike/map/main-map.fxml");
     }
 
     @FXML

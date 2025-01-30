@@ -25,7 +25,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Button fx:id="findGameBtn" mnemonicParsing="false" onAction="#findGameStart" prefHeight="61.0" prefWidth="234.0" styleClass="text-button" text="Find Game" />
+                <Button fx:id="waitingRoomBtn" mnemonicParsing="false" onAction="#switchWaitingRoom" prefHeight="61.0" prefWidth="234.0" styleClass="text-button" text="Find Game" />
                 <Button fx:id="nothingBtn" mnemonicParsing="false" onAction="#soloGameStart" prefHeight="61.0" prefWidth="234.0" styleClass="text-button" text="Solo" GridPane.rowIndex="1" />
                 <Button fx:id="settingBtn" mnemonicParsing="false" onAction="#openSettings" prefHeight="61.0" prefWidth="234.0" styleClass="text-button" text="Settings" GridPane.rowIndex="2" />
             </children>
