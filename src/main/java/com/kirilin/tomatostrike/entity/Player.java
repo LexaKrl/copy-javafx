@@ -31,15 +31,15 @@ public class Player {
         defineSide();
     }
 
-    private void defineSide() {
+    public void defineSide() {
         switch (side) {
             case COUNTER_TERRORIST -> {
-                view = new ImageView(Objects.requireNonNull(Player.class.getResource("/img/application/CT.png")).toString());
+                view = new ImageView(Objects.requireNonNull(getClass().getResource("/img/application/CT.png")).toString());
                 view.setFitHeight(171);
                 view.setFitWidth(243);
             }
             case TERRORIST -> {
-                view = new ImageView(Objects.requireNonNull(Player.class.getResource("/img/application/T.png")).toString());
+                view = new ImageView(Objects.requireNonNull(getClass().getResource("/img/application/T.png")).toString());
                 view.setFitHeight(164);
                 view.setFitWidth(243);
             }
@@ -47,6 +47,7 @@ public class Player {
         view.setId(nickname + "View");
         System.out.println(view.getFitWidth() + " " + view.getFitHeight());
         System.out.println(view.getId());
+
     }
 }
 

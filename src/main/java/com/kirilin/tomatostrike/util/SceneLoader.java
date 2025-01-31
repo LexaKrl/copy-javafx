@@ -1,6 +1,11 @@
 package com.kirilin.tomatostrike.util;
 
+import com.kirilin.tomatostrike.controller.map.MapController;
+import com.kirilin.tomatostrike.controller.menu.WaitingRoomController;
+import com.kirilin.tomatostrike.net.GameClient;
+import com.kirilin.tomatostrike.net.PlayerInitializer;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -29,23 +34,25 @@ public class SceneLoader {
         }
     }
 
+    public static void loadOnlineGame(Stage stage, String map, PlayerInitializer initializer) throws IOException {
+        FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(map));
+        Parent gameRoot = loader.load();
+
+        MapController mapController = loader.getController();
+        mapController.setPlayerInitializer(initializer);
+
+        Scene scene = new Scene(gameRoot);
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.show();
+
+        mapController.startGame();
+    }
+
     public static void loadMap(Stage stage, String map) throws IOException {
         try {
             FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(map));
             Scene scene = new Scene(loader.load(), 1280, 720);
-            stage.setScene(scene);
-            stage.setResizable(false);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public static void loadSettings(Stage stage) throws IOException {
-        try {
-            FXMLLoader loader = new FXMLLoader(SceneLoader.class.getResource(("/com/kirilin/tomatostrike/map/1v1_dust.fxml")));
-            Scene scene = new Scene(loader.load(), 1280, 720);
-            stage.setTitle("Tomato Strike");
             stage.setScene(scene);
             stage.setResizable(false);
             stage.show();

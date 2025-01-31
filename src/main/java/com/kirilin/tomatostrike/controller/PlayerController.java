@@ -25,21 +25,21 @@ public class PlayerController {
 
     GameManager gameManager;
 
+    @Setter
     private Player player;
+    @Setter
     private ImageView image;
     private Pane mapPane;
     private boolean up, down, left, right;
     List<Rectangle> walls;
 
-    public PlayerController(Player player, List<Rectangle> walls, Pane mapPane) {
-        this.player = player;
+    public PlayerController(List<Rectangle> walls, Pane mapPane) {
         this.walls = walls;
         this.mapPane = mapPane;
-        this.image = player.getView();
     }
 
     protected void movePlayer() {
-        if (!player.isAlive()) return;
+        if (player == null || !player.isAlive() || image == null) return;
 
         double newX = image.getLayoutX();
         double newY = image.getLayoutY();
@@ -91,7 +91,6 @@ public class PlayerController {
         try {
             double spawnX;
             double spawnY;
-
             switch (player.getSide()) {
                 case COUNTER_TERRORIST -> {
                     spawnX = COUNTER_TERRORIST_POINT_X;
@@ -119,6 +118,10 @@ public class PlayerController {
             mapPane.getChildren().add(spawnedImage);
             spawnedImage.setLayoutX(spawnX);
             spawnedImage.setLayoutY(spawnY);
+
+            System.out.println("Player spawned at: " + spawnX + ", " + spawnY);
+            System.out.println("Image in pane? " + mapPane.getChildren().contains(spawnedImage));
+
         } catch (RuntimeException e) {
             e.printStackTrace();
         }
@@ -137,6 +140,8 @@ public class PlayerController {
     }
 
     public void handleMouseMovement(MouseEvent event) {
+        if (image == null) return;
+
         double mouseX = event.getX();
         double mouseY = event.getY();
 

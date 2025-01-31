@@ -2,7 +2,6 @@ package com.kirilin.tomatostrike.net;
 
 import com.kirilin.tomatostrike.protocol.Protocol;
 
-import java.io.Closeable;
 import java.io.IOException;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +14,8 @@ public class GameServer extends Thread {
     public static final int PORT = 12345;
     private final DatagramSocket socket;
     private final byte[] buffer = new byte[512];
-    private List<ClientHandler> clients = new ArrayList<>();
+    private List<Client> clients = new ArrayList<>();
+    private boolean isOpened = true;
 
     public static void main(String[] args) {
         try {
@@ -57,34 +57,37 @@ public class GameServer extends Thread {
     }
 
     private void handleMessage(String message, InetAddress address, int port) {
-        if (message.equalsIgnoreCase(Protocol.CONNECT)) { /* CONNECT to the server */
+        String[] answer = message.split(":");
+        if (answer[0].equalsIgnoreCase(Protocol.SERVER_CONNECT) && isOpened) {
             if (addClient(address, port)) {
                 System.out.println("New player connected: " + address + ":" + port);
                 sendMessage("Welcome to the server!", address, port);
             } else {
                 sendMessage("You are already connected!", address, port);
             }
-        } else if (message.equalsIgnoreCase(Protocol.DISCONNECT)) { /* DISCONNECT from the server */
+        } else if (answer[0].equalsIgnoreCase(Protocol.SERVER_DISCONNECT)) {
             removeClient(address, port);
             System.out.println("Player disconnected: " + address + ":" + port);
-        } else { /* send message to the server */
+        } else if (answer[0].equalsIgnoreCase(Protocol.CREATE_ROOM)) {
+            isOpened = false;
+        } else {
             System.out.println("Message from " + address + ":" + port + " - " + message);
             broadcastMessage(message, address, port);
         }
     }
 
     private boolean addClient(InetAddress address, int port) {
-        for (ClientHandler client : clients) {
+        for (Client client : clients) {
             if (client.getAddress().equals(address) && client.getPort() == port) {
                 return false;
             }
         }
-        clients.add(new ClientHandler(address, port));
+        clients.add(new Client(address, port));
         return true;
     }
 
     private void broadcastMessage(String message, InetAddress excludeAddress, int excludePort) {
-        for (ClientHandler client : clients) {
+        for (Client client : clients) {
             if (!client.getAddress().equals(excludeAddress) || client.getPort() != excludePort) {
                 sendMessage(message, client.getAddress(), client.getPort());
             }
@@ -105,11 +108,11 @@ public class GameServer extends Thread {
         clients.removeIf(client -> client.getAddress().equals(address) && client.getPort() == port);
     }
 
-    private static class ClientHandler {
+    private static class Client {
         private final InetAddress address;
         private final int port;
 
-        public ClientHandler(InetAddress address, int port) {
+        public Client(InetAddress address, int port) {
             this.address = address;
             this.port = port;
         }

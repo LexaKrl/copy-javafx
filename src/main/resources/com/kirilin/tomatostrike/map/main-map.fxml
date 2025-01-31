@@ -85,11 +85,6 @@
             </ImageView>
             <Pane fx:id="ctSpawn" layoutX="305.0" layoutY="155.0" prefHeight="200.0" prefWidth="200.0" />
             <Pane fx:id="tSpawn" layoutX="3414.0" layoutY="3713.0" prefHeight="200.0" prefWidth="200.0" />
-         <Pane fx:id="overlayPane" pickOnBounds="false">
-             <Label fx:id="centerLabel" text="Round Over!" style="-fx-background-color: white; -fx-padding: 10px;" >
-                 <Font name="Franklin Gothic Heavy" size="48.0" />
-             </Label>
-         </Pane>
         </Pane>
     </content>
 </ScrollPane>

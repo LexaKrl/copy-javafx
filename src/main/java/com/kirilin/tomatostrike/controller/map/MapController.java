@@ -7,10 +7,9 @@ import com.kirilin.tomatostrike.controller.PlayerController;
 import com.kirilin.tomatostrike.entity.Bullet;
 import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
-import javafx.animation.KeyFrame;
-import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
-import javafx.application.Platform;
+import com.kirilin.tomatostrike.net.GameClient;
+import com.kirilin.tomatostrike.net.PlayerInitializer;
+import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -21,36 +20,24 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
 public class MapController {
-
-    private static final double MAP_WIDTH = 4000;  // Width of the map
-    private static final double MAP_HEIGHT = 4000;
     private static final int VIEWPORT_WIDTH = 1280;
     private static final int VIEWPORT_HEIGHT = 720;
 
     @FXML
-    private Pane overlayPane;
+    private Pane overlayPane, mapPane, ctSpawn, tSpawn;
 
     @FXML
     private Label centerLabel;
-
-    @FXML
-    private Pane mapPane;
-
-    @FXML
-    private Pane ctSpawn;
-
-    @FXML
-    private Pane tSpawn;
 
     @FXML
     private ScrollPane scrollPane;
@@ -67,22 +54,20 @@ public class MapController {
     PlayerController playerController;
     BulletController bulletController;
     GameManager gameManager;
+    PlayerInitializer playerInitializer;
+
     GameLoop gameLoop;
+    GameClient gameClient;
 
     @FXML
     void initialize() {
-        mainPlayer = new Player(Side.COUNTER_TERRORIST, "Lexa");
-        Player ter = new Player(Side.TERRORIST, "ter");
-
-        players.add(mainPlayer);
-        players.add(ter);
-
-        playerController = new PlayerController(mainPlayer, walls, mapPane);
+        System.out.println("Initializing Map");
+        playerController = new PlayerController(walls, mapPane);
         bulletController = new BulletController(mapPane, bullets, walls, players);
         bulletController.setPlayerController(playerController);
 
         gameLoop = new GameLoop(this, playerController, bulletController);
-        gameManager = new GameManager(players, playerController, this);
+        gameManager = new GameManager(playerController, this);
 
         playerController.setGameManager(gameManager);
 
@@ -102,7 +87,32 @@ public class MapController {
         }
 
         gameLoop.start();
+        System.out.println("Map initialization successful");
+    }
+
+    public void startGame() {
+        System.out.println("Starting Game");
+        gameClient = playerInitializer.initializeGameClient();
+
+        gameClient.send(Protocol.START.getBytes(StandardCharsets.UTF_8));
+        initializeGame();
+
         gameManager.startNewRound();
+
+        playerController.setPlayer(mainPlayer);
+        playerController.setImage(mainPlayer.getView());
+        playerController.spawn(mainPlayer);
+
+        System.out.println("Game successfully started");
+    }
+
+    private void initializeGame() {
+        mainPlayer = playerInitializer.initializeMainPlayer();
+        players = playerInitializer.initializePlayers();
+        players.add(new Player(Side.TERRORIST, "ter"));
+
+        gameManager.setPlayers(players);
+        gameManager.defineSides();
     }
 
     private void setupHandling(Scene scene) {
@@ -137,17 +147,17 @@ public class MapController {
         double viewportX = image.getLayoutX() - ((double) VIEWPORT_WIDTH / 2);
         double viewportY = image.getLayoutY() - ((double) VIEWPORT_HEIGHT / 2);
 
-        viewportX = Math.max(0, Math.min(MAP_WIDTH - VIEWPORT_WIDTH, viewportX));
-        viewportY = Math.max(0, Math.min(MAP_HEIGHT - VIEWPORT_HEIGHT, viewportY));
+        viewportX = Math.max(0, Math.min(mapPane.getWidth() - VIEWPORT_WIDTH, viewportX));
+        viewportY = Math.max(0, Math.min(mapPane.getHeight() - VIEWPORT_HEIGHT, viewportY));
 
-        scrollPane.setHvalue(viewportX / (MAP_WIDTH - VIEWPORT_WIDTH));
-        scrollPane.setVvalue(viewportY / (MAP_HEIGHT - VIEWPORT_HEIGHT));
+        scrollPane.setHvalue(viewportX / (mapPane.getWidth() - VIEWPORT_WIDTH));
+        scrollPane.setVvalue(viewportY / (mapPane.getHeight() - VIEWPORT_HEIGHT));
     }
 
     public void clearMap() {
         mapPane.getChildren().removeIf(node -> node instanceof ImageView && node.getId() != null && node.getId().endsWith("View"));
     }
-
+}
     /*public void showMessage(String message) {
         Platform.runLater(() -> {
             Label messageLabel = new Label(message);
@@ -169,4 +179,4 @@ public class MapController {
         });
         System.out.println("Showing message");
     }*/
-}
+

@@ -7,6 +7,7 @@ import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import lombok.Setter;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,15 +20,18 @@ public class GameManager {
 
     private List<Player> counterTerrorists;
     private List<Player> terrorists;
+    @Setter
     private List<Player> players;
     private PlayerController playerController;
 
     private MapController mapController;
 
-    public GameManager(List<Player> players, PlayerController playerController, MapController mapController) {
-        this.players = players;
+    public GameManager(PlayerController playerController, MapController mapController) {
         this.mapController = mapController;
         this.playerController = playerController;
+    }
+
+    public void defineSides() {
         this.counterTerrorists = defineCt();
         this.terrorists = defineT();
     }
@@ -37,23 +41,22 @@ public class GameManager {
 
         /*mapController.showMessage("Round " + currentRound + " started!");*/
 
-        pause.setOnFinished(event -> {
-                    if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
-                        endGame();
-                        return;
-                    }
 
-                    for (Player p : counterTerrorists) {
-                        playerController.spawn(p);
-                        p.setAlive(true);
-                    }
+        if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
+            endGame();
+            return;
+        }
 
-                    for (Player p : terrorists) {
-                        playerController.spawn(p);
-                        p.setAlive(true);
-                    }
-                });
-        pause.play();
+        for (Player p : counterTerrorists) {
+            playerController.spawn(p);
+            p.setAlive(true);
+        }
+
+        for (Player p : terrorists) {
+            playerController.spawn(p);
+            p.setAlive(true);
+        }
+
 
         System.out.println("Round " + currentRound + " started!");
     }

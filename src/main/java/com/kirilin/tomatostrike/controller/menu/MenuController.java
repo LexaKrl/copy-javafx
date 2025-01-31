@@ -31,16 +31,8 @@ public class MenuController {
     private Button nothingBtn;
 
     @FXML
-    private Button settingBtn;
-
-    @FXML
     void switchWaitingRoom(ActionEvent event) {
         SceneLoader.loadWaitingRoom((Stage)((Node) event.getSource()).getScene().getWindow());
-    }
-
-    @FXML
-    void openSettings(ActionEvent event) throws IOException {
-        SceneLoader.loadSettings((Stage)((Node) event.getSource()).getScene().getWindow());
     }
 
     @FXML
@@ -52,5 +44,4 @@ public class MenuController {
     void initialize() {
 
     }
-
 }
