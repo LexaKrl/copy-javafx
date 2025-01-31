@@ -2,6 +2,7 @@ package com.kirilin.tomatostrike.controller;
 
 import com.kirilin.tomatostrike.controller.map.MapController;
 import com.kirilin.tomatostrike.entity.Player;
+import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -10,6 +11,7 @@ import javafx.scene.shape.Rectangle;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class MainPlayerController {
@@ -26,6 +28,9 @@ public class MainPlayerController {
     private boolean up, down, left, right;
     private List<Rectangle> walls;
     MapController mapController;
+
+    private long lastSentTime = 0;
+    private static final long SEND_INTERVAL = 50;
 
 
     public MainPlayerController(Pane mapPane, List<Rectangle> walls, MapController mapController) {
@@ -48,22 +53,36 @@ public class MainPlayerController {
         newX = Math.max(0, Math.min(mapPane.getWidth() - image.getFitWidth(), newX));
         newY = Math.max(0, Math.min(mapPane.getHeight() - image.getFitHeight(), newY));
 
-        Rectangle shape = new Rectangle(newX, newY, image.getFitWidth(), image.getFitHeight());
-
-        if (!checkCollision(shape)) {
+        if (!checkCollision(newX, newY)) {
             image.setLayoutX(newX);
             image.setLayoutY(newY);
+            long currentTime = System.currentTimeMillis();
+            if (currentTime - lastSentTime >= SEND_INTERVAL) {
+                lastSentTime = currentTime;
+                sendPlayerPosition();
+            }
         }
     }
 
-    private boolean checkCollision(Rectangle shape) {
-        for (Rectangle wall : walls) {
-            if (shape.getBoundsInParent().intersects(wall.getBoundsInParent())) {
-                return true;
-            }
-        }
-        return false;
+    private void sendPlayerPosition() {
+        if (mapController == null || mapController.getGameClient() == null) return;
+
+        MapController.getNetworkExecutor().submit(() -> {
+            mapController.getGameClient().send(Protocol.POSITION
+                    .formatted(
+                            player.getNickname(),
+                            image.getLayoutX(),
+                            image.getLayoutY(),
+                            image.getRotate()
+                    ).getBytes(StandardCharsets.UTF_8));
+        });
     }
+
+
+    private boolean checkCollision(double x, double y) {
+        return walls.stream().anyMatch(wall -> wall.getBoundsInParent().intersects(x, y, image.getFitWidth(), image.getFitHeight()));
+    }
+
 
     public void handleMouseMovement(MouseEvent event) {
         if (image == null) return;

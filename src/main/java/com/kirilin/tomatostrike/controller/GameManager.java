@@ -44,7 +44,6 @@ public class GameManager {
         /*mapController.showMessage("Round " + currentRound + " started!");*/
         pause.setOnFinished(event -> {
             if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
-                mapController.getGameClient().send(Protocol.END.getBytes(StandardCharsets.UTF_8));
                 endGame();
                 return;
             }
@@ -108,6 +107,7 @@ public class GameManager {
 
             System.out.println("Terrorists win the match!");
         }
+        MapController.getNetworkExecutor().shutdown();
     }
 
     private List<Player> defineCt() {

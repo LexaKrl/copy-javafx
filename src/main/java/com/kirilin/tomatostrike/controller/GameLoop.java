@@ -22,7 +22,5 @@ public class GameLoop extends AnimationTimer {
         mainPlayerController.movePlayer();
         bulletController.updateBullets();
         mapController.updateViewport();
-        playerController.updateOtherPlayersMove();
-        bulletController.updateOtherBullets();
     }
 }

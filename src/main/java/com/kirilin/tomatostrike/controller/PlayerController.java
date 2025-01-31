@@ -1,16 +1,16 @@
 package com.kirilin.tomatostrike.controller;
 
+import com.kirilin.tomatostrike.controller.map.MapController;
 import com.kirilin.tomatostrike.entity.Player;
-import com.kirilin.tomatostrike.entity.Side;
+import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,10 +33,12 @@ public class PlayerController {
     @Getter
     @Setter
     private List<Player> players;
+    private MapController mapController;
 
-    public PlayerController(List<Rectangle> walls, Pane mapPane) {
+    public PlayerController(List<Rectangle> walls, Pane mapPane, MapController mapController) {
         this.walls = walls;
         this.mapPane = mapPane;
+        this.mapController = mapController;
     }
 
     public void spawn(Player player) {
@@ -88,10 +90,9 @@ public class PlayerController {
         player.getView().setFitWidth(150);
         player.getView().setId(player.getNickname() + "DeadView");
 
+        MapController.getNetworkExecutor().submit(() -> {
+            mapController.getGameClient().send(Protocol.DEATH.formatted(player.getNickname()).getBytes(StandardCharsets.UTF_8));
+        });
         gameManager.checkRoundEnd();
-    }
-
-    public void updateOtherPlayersMove() {
-
     }
 }

@@ -2,6 +2,7 @@ package com.kirilin.tomatostrike.net;
 
 
 import com.kirilin.tomatostrike.protocol.Protocol;
+import lombok.Setter;
 
 import java.io.IOException;
 import java.net.*;
@@ -13,6 +14,7 @@ public class GameClient extends Thread {
     private DatagramSocket socket;
     private InetAddress address;
     private final int port = 12345;
+    @Setter
     private GameClientListener listener;
 
     public static void main(String[] args) {

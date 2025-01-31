@@ -1,21 +1,18 @@
 package com.kirilin.tomatostrike.controller.menu;
 
 import java.io.IOException;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ResourceBundle;
 
 import com.kirilin.tomatostrike.controller.map.MapController;
 import com.kirilin.tomatostrike.entity.Side;
 import com.kirilin.tomatostrike.net.*;
 import com.kirilin.tomatostrike.protocol.Protocol;
-import com.kirilin.tomatostrike.util.SceneLoader;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -26,15 +23,8 @@ import javafx.stage.Stage;
 import lombok.Getter;
 
 public class WaitingRoomController implements GameClientListener {
-
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
-
-    @FXML
-    private Button ctBtn, tBtn, connectButton, disconnectButton, readyBtn, unreadyBtn, createRoomBtn, startGameBtn;
+    private Button ctBtn, tBtn, connectButton, disconnectButton, readyBtn, unreadyBtn;
 
     @FXML
     @Getter
@@ -61,24 +51,26 @@ public class WaitingRoomController implements GameClientListener {
 
     public void gameStarter() {
         if (!checkAllReady()) return;
-        try {
-            FXMLLoader loader = new FXMLLoader(WaitingRoomController.class.getResource("/com/kirilin/tomatostrike/map/main-map.fxml"));
-            Parent gameRoot = loader.load();
+        Platform.runLater(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(WaitingRoomController.class.getResource("/com/kirilin/tomatostrike/map/main-map.fxml"));
+                Parent gameRoot = loader.load();
 
-            MapController mapController = loader.getController();
+                MapController mapController = loader.getController();
 
-            mapController.setGameClient(gameClient);
-            mapController.setPlayerInitializer(new PlayerInitializer(currentPlayer, players, gameClient));
+                mapController.setGameClient(gameClient);
+                mapController.setPlayerInitializer(new PlayerInitializer(currentPlayer, players, gameClient));
 
-            Stage stage = (Stage) roomConsole.getScene().getWindow();
-            Scene gameScene = new Scene(gameRoot);
-            stage.setScene(gameScene);
-            stage.show();
+                Stage stage = (Stage) roomConsole.getScene().getWindow();
+                Scene gameScene = new Scene(gameRoot);
+                stage.setScene(gameScene);
+                stage.show();
 
-            mapController.startGame();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+                mapController.startGame();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
     }
 
     private boolean checkAllReady() {

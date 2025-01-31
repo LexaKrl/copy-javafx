@@ -1,13 +1,16 @@
 package com.kirilin.tomatostrike.controller;
 
+import com.kirilin.tomatostrike.controller.map.MapController;
 import com.kirilin.tomatostrike.entity.Bullet;
 import com.kirilin.tomatostrike.entity.Player;
+import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,15 +23,17 @@ public class BulletController {
     @Getter
     private List<Player> players;
     private List<Bullet> bulletsToRemove = new ArrayList<>();
+    private MapController mapController;
 
     @Setter
     @Getter
     private PlayerController playerController;
 
-    public BulletController(Pane mapPane, List<Bullet> bullets, List<Rectangle> walls) {
+    public BulletController(Pane mapPane, List<Bullet> bullets, List<Rectangle> walls, MapController mapController) {
         this.mapPane = mapPane;
         this.bullets = bullets;
         this.walls = walls;
+        this.mapController = mapController;
     }
 
     public void shoot(Player player) {
@@ -50,6 +55,7 @@ public class BulletController {
 
     protected void updateBullets() {
         bullets.removeAll(bulletsToRemove);
+        bulletsToRemove.clear();
         for (Bullet bullet : bullets) {
             bullet.update();
             for (Rectangle wall : walls) {
@@ -64,6 +70,9 @@ public class BulletController {
                     if (!bullet.getSide().equals(player.getSide())) {
                         bulletsToRemove.add(bullet);
                         player.setHp(player.getHp() - 25);
+                        MapController.getNetworkExecutor().submit(() -> {
+                            mapController.getGameClient().send(Protocol.HP.formatted(player.getNickname(), player.getHp()).getBytes(StandardCharsets.UTF_8));
+                        });
                         /* put protocol */
                         if (player.getHp() <= 0) {
                             playerController.dead(player);
@@ -75,9 +84,5 @@ public class BulletController {
                 }
             }
         }
-    }
-
-    public void updateOtherBullets() {
-
     }
 }

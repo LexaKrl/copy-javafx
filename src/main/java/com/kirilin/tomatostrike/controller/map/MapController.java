@@ -6,6 +6,8 @@ import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
 import com.kirilin.tomatostrike.net.*;
 import com.kirilin.tomatostrike.protocol.Protocol;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -16,12 +18,15 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Getter
 @Setter
@@ -55,12 +60,15 @@ public class MapController implements GameClientListener {
 
     GameLoop gameLoop;
     GameClient gameClient;
+    @Getter
+    private static final ExecutorService networkExecutor = Executors.newFixedThreadPool(5);
+
 
     @FXML
     void initialize() {
         System.out.println("Initializing Map");
-        playerController = new PlayerController(walls, mapPane);
-        bulletController = new BulletController(mapPane, bullets, walls);
+        playerController = new PlayerController(walls, mapPane, this);
+        bulletController = new BulletController(mapPane, bullets, walls, this);
         bulletController.setPlayerController(playerController);
         mainPlayerController = new MainPlayerController(mapPane, walls, this);
 
@@ -91,7 +99,7 @@ public class MapController implements GameClientListener {
     public void startGame() {
         System.out.println("Starting Game");
         gameClient = playerInitializer.initializeGameClient();
-
+        gameClient.setListener(this);
         initializeGame();
 
         gameManager.startNewRound();
@@ -123,7 +131,11 @@ public class MapController implements GameClientListener {
         scene.setOnKeyReleased(this::handleKeyReleased);
         mapPane.setOnMouseMoved(this::handleMouseMovement);
 
-        scene.setOnMouseClicked(this::handleOnMouseClicked);
+
+        scene.setOnMouseClicked(event -> {
+            System.out.println("Mouse clicked event detected"); // Проверка
+            handleOnMouseClicked(event);
+        });
     }
 
     @FXML
@@ -140,8 +152,23 @@ public class MapController implements GameClientListener {
         mainPlayerController.handleMouseMovement(event);
     }
 
-    private void handleOnMouseClicked(MouseEvent mouseEvent) {
+   /* private void handleOnMouseClicked(MouseEvent mouseEvent) {
         bulletController.shoot(mainPlayer);
+    }*/
+
+    private boolean isShooting = false;
+
+    private void handleOnMouseClicked(MouseEvent mouseEvent) {
+        if (isShooting) return;
+
+        isShooting = true;
+        MapController.getNetworkExecutor().submit(() -> {
+            gameClient.send(Protocol.SHOOT.formatted(mainPlayer.getNickname()).getBytes(StandardCharsets.UTF_8));
+        });
+        bulletController.shoot(mainPlayer);
+
+        // Через короткое время снимаем блокировку
+        new Timeline(new KeyFrame(Duration.millis(100), e -> isShooting = false)).play();
     }
 
     public void updateViewport() {
