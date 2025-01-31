@@ -27,17 +27,17 @@ public class PlayerController {
 
     @Setter
     private Player player;
-    @Setter
-    private ImageView image;
     private Pane mapPane;
     private boolean up, down, left, right;
     List<Rectangle> walls;
+    @Getter
+    @Setter
+    private List<Player> players;
 
     public PlayerController(List<Rectangle> walls, Pane mapPane) {
         this.walls = walls;
         this.mapPane = mapPane;
     }
-
 
     public void spawn(Player player) {
         try {
@@ -89,5 +89,9 @@ public class PlayerController {
         player.getView().setId(player.getNickname() + "DeadView");
 
         gameManager.checkRoundEnd();
+    }
+
+    public void updateOtherPlayersMove() {
+
     }
 }

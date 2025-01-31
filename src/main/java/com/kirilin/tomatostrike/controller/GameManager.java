@@ -5,10 +5,12 @@ package com.kirilin.tomatostrike.controller;
 import com.kirilin.tomatostrike.controller.map.MapController;
 import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
+import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 import lombok.Setter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -40,22 +42,24 @@ public class GameManager {
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
 
         /*mapController.showMessage("Round " + currentRound + " started!");*/
+        pause.setOnFinished(event -> {
+            if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
+                mapController.getGameClient().send(Protocol.END.getBytes(StandardCharsets.UTF_8));
+                endGame();
+                return;
+            }
 
-        if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
-            endGame();
-            return;
-        }
+            for (Player p : counterTerrorists) {
+                playerController.spawn(p);
+                p.setAlive(true);
+            }
 
-        for (Player p : counterTerrorists) {
-            playerController.spawn(p);
-            p.setAlive(true);
-        }
-
-        for (Player p : terrorists) {
-            playerController.spawn(p);
-            p.setAlive(true);
-        }
-
+            for (Player p : terrorists) {
+                playerController.spawn(p);
+                p.setAlive(true);
+            }
+        });
+        pause.play();
 
         System.out.println("Round " + currentRound + " started!");
     }
@@ -70,18 +74,19 @@ public class GameManager {
             /*mapController.showMessage("Round " + currentRound + " ended!");*/
 
             System.out.println("Counter-Terrorists win the round!");
-            resetRound();
+            restartRound();
         } else if (allCounterTerroristsDead) {
             tRoundsWon++;
 
             /*mapController.showMessage("Terrorists win the round!");*/
 
             System.out.println("Terrorists win the round!");
-            resetRound();
+            restartRound();
         }
     }
 
-    private void resetRound() {
+    private void restartRound() {
+        mapController.getGameClient().send(Protocol.RESTART_ROUND.getBytes(StandardCharsets.UTF_8));
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
         pause.setOnFinished(event -> {
             clearMap();

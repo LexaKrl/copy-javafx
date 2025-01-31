@@ -55,6 +55,12 @@ public class WaitingRoomController implements GameClientListener {
 
     @FXML
     void startGame(ActionEvent event) {
+        gameClient.send(Protocol.START.getBytes(StandardCharsets.UTF_8));
+        gameStarter();
+    }
+
+    public void gameStarter() {
+        if (!checkAllReady()) return;
         try {
             FXMLLoader loader = new FXMLLoader(WaitingRoomController.class.getResource("/com/kirilin/tomatostrike/map/main-map.fxml"));
             Parent gameRoot = loader.load();
@@ -62,9 +68,9 @@ public class WaitingRoomController implements GameClientListener {
             MapController mapController = loader.getController();
 
             mapController.setGameClient(gameClient);
-            mapController.setPlayerInitializer(new PlayerInitializer(currentPlayer, players, gameClient)); // FIX: Pass correct instance
+            mapController.setPlayerInitializer(new PlayerInitializer(currentPlayer, players, gameClient));
 
-            Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) roomConsole.getScene().getWindow();
             Scene gameScene = new Scene(gameRoot);
             stage.setScene(gameScene);
             stage.show();
@@ -73,6 +79,10 @@ public class WaitingRoomController implements GameClientListener {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private boolean checkAllReady() {
+        return players.stream().allMatch(PlayerInfo::isReady);
     }
 
     @FXML
@@ -95,6 +105,7 @@ public class WaitingRoomController implements GameClientListener {
         gameClient.start();
 
         gameClient.send(Protocol.CONNECT.formatted(currentPlayer.getName()).getBytes(StandardCharsets.UTF_8));
+        gameClient.send(Protocol.SERVER_CHECK_PLAYERS.getBytes(StandardCharsets.UTF_8));
         printToConsole(connectConsole, "Connected to server");
     }
 
@@ -169,6 +180,7 @@ public class WaitingRoomController implements GameClientListener {
 
     public void printToConsole(TextArea console, String message) {
         console.appendText(message + "\n");
+        System.out.println((long) players.size());
     }
 
     @Override

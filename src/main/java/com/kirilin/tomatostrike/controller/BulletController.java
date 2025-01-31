@@ -16,6 +16,8 @@ public class BulletController {
     private Pane mapPane;
     private List<Bullet> bullets;
     private List<Rectangle> walls;
+    @Setter
+    @Getter
     private List<Player> players;
     private List<Bullet> bulletsToRemove = new ArrayList<>();
 
@@ -23,11 +25,10 @@ public class BulletController {
     @Getter
     private PlayerController playerController;
 
-    public BulletController(Pane mapPane, List<Bullet> bullets, List<Rectangle> walls, List<Player> players) {
+    public BulletController(Pane mapPane, List<Bullet> bullets, List<Rectangle> walls) {
         this.mapPane = mapPane;
         this.bullets = bullets;
         this.walls = walls;
-        this.players = players;
     }
 
     public void shoot(Player player) {
@@ -63,7 +64,10 @@ public class BulletController {
                     if (!bullet.getSide().equals(player.getSide())) {
                         bulletsToRemove.add(bullet);
                         player.setHp(player.getHp() - 25);
-                        if (player.getHp() <= 0) {playerController.dead(player);}
+                        /* put protocol */
+                        if (player.getHp() <= 0) {
+                            playerController.dead(player);
+                        }
                         System.out.println("Ouch! My hp are: " + player.getHp());
                         mapPane.getChildren().remove(bullet);
                         break;
@@ -71,5 +75,9 @@ public class BulletController {
                 }
             }
         }
+    }
+
+    public void updateOtherBullets() {
+
     }
 }

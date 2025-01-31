@@ -4,9 +4,7 @@ import com.kirilin.tomatostrike.controller.*;
 import com.kirilin.tomatostrike.entity.Bullet;
 import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
-import com.kirilin.tomatostrike.net.GameClient;
-import com.kirilin.tomatostrike.net.PlayerInfo;
-import com.kirilin.tomatostrike.net.PlayerInitializer;
+import com.kirilin.tomatostrike.net.*;
 import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -27,7 +25,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class MapController {
+public class MapController implements GameClientListener {
     private static final int VIEWPORT_WIDTH = 1280;
     private static final int VIEWPORT_HEIGHT = 720;
 
@@ -62,11 +60,11 @@ public class MapController {
     void initialize() {
         System.out.println("Initializing Map");
         playerController = new PlayerController(walls, mapPane);
-        bulletController = new BulletController(mapPane, bullets, walls, players);
+        bulletController = new BulletController(mapPane, bullets, walls);
         bulletController.setPlayerController(playerController);
         mainPlayerController = new MainPlayerController(mapPane, walls, this);
 
-        gameLoop = new GameLoop(this, mainPlayerController, bulletController);
+        gameLoop = new GameLoop(this, mainPlayerController, bulletController, playerController);
         gameManager = new GameManager(playerController, this);
 
         playerController.setGameManager(gameManager);
@@ -94,7 +92,6 @@ public class MapController {
         System.out.println("Starting Game");
         gameClient = playerInitializer.initializeGameClient();
 
-        gameClient.send(Protocol.START.getBytes(StandardCharsets.UTF_8));
         initializeGame();
 
         gameManager.startNewRound();
@@ -104,7 +101,6 @@ public class MapController {
     private void initializeGame() {
         PlayerInfo mainPlayerInfo = playerInitializer.getMainPlayerInfo();
         players = playerInitializer.initializePlayers();
-        players.add(new Player(Side.TERRORIST, "ter"));
 
         mainPlayer = players.stream()
                 .filter(p -> p.getNickname().equals(mainPlayerInfo.getName()))
@@ -114,6 +110,10 @@ public class MapController {
         mainPlayerController.setPlayer(mainPlayer);
         mainPlayerController.setImage(mainPlayer.getView());
 
+        playerController.setPlayers(players);
+        playerController.setPlayer(mainPlayer);
+
+        bulletController.setPlayers(players);
         gameManager.setPlayers(players);
         gameManager.defineSides();
     }
@@ -145,6 +145,7 @@ public class MapController {
     }
 
     public void updateViewport() {
+        if (mainPlayer == null) return;
         ImageView image = mainPlayer.getView();
 
         double viewportX = image.getLayoutX() - ((double) VIEWPORT_WIDTH / 2);
@@ -159,6 +160,11 @@ public class MapController {
 
     public void clearMap() {
         mapPane.getChildren().removeIf(node -> node instanceof ImageView && node.getId() != null && node.getId().endsWith("View"));
+    }
+
+    @Override
+    public void onMessageReceived(String message) {
+        MessageHandler.updateGameMessages(this, message);
     }
 }
     /*public void showMessage(String message) {

@@ -8,11 +8,13 @@ public class GameLoop extends AnimationTimer {
     MainPlayerController mainPlayerController;
     BulletController bulletController;
     MapController mapController;
+    PlayerController playerController;
 
-    public GameLoop(MapController mapController, MainPlayerController mainPlayerController, BulletController bulletController) {
+    public GameLoop(MapController mapController, MainPlayerController mainPlayerController, BulletController bulletController, PlayerController playerController) {
         this.mainPlayerController = mainPlayerController;
         this.bulletController = bulletController;
         this.mapController = mapController;
+        this.playerController = playerController;
     }
 
     @Override
@@ -20,5 +22,7 @@ public class GameLoop extends AnimationTimer {
         mainPlayerController.movePlayer();
         bulletController.updateBullets();
         mapController.updateViewport();
+        playerController.updateOtherPlayersMove();
+        bulletController.updateOtherBullets();
     }
 }

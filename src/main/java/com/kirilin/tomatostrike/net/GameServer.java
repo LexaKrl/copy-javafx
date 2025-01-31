@@ -59,15 +59,24 @@ public class GameServer extends Thread {
     private void handleMessage(String message, InetAddress address, int port) {
         String[] answer = message.split(":");
         if (answer[0].equalsIgnoreCase(Protocol.SERVER_CONNECT) && isOpened) {
-            if (addClient(address, port)) {
+            if (addClient(address, port, answer[1])) {
                 System.out.println("New player connected: " + address + ":" + port);
                 sendMessage("Welcome to the server!", address, port);
             } else {
                 sendMessage("You are already connected!", address, port);
             }
         } else if (answer[0].equalsIgnoreCase(Protocol.SERVER_DISCONNECT)) {
+
             removeClient(address, port);
             System.out.println("Player disconnected: " + address + ":" + port);
+
+        } else if (answer[0].equalsIgnoreCase(Protocol.SERVER_CHECK_PLAYERS)) {
+            StringBuilder players = new StringBuilder(Protocol.SERVER_CHECK_PLAYERS);
+            clients.forEach(p -> players.append(":").append(p.getName()));
+
+            for (Client client : clients) {
+                sendMessage(players.toString(), client.getAddress(), client.getPort());
+            }
         } else if (answer[0].equalsIgnoreCase(Protocol.CREATE_ROOM)) {
             isOpened = false;
         } else {
@@ -76,23 +85,24 @@ public class GameServer extends Thread {
         }
     }
 
-    private boolean addClient(InetAddress address, int port) {
+    private boolean addClient(InetAddress address, int port, String name) {
         for (Client client : clients) {
             if (client.getAddress().equals(address) && client.getPort() == port) {
                 return false;
             }
         }
-        clients.add(new Client(address, port));
+        clients.add(new Client(address, port, name));
         return true;
     }
 
     private void broadcastMessage(String message, InetAddress excludeAddress, int excludePort) {
         for (Client client : clients) {
-            if (!client.getAddress().equals(excludeAddress) || client.getPort() != excludePort) {
+            if (!(client.getAddress().equals(excludeAddress) && client.getPort() == excludePort)) {
                 sendMessage(message, client.getAddress(), client.getPort());
             }
         }
     }
+
 
     private void sendMessage(String message, InetAddress address, int port) {
         try {
@@ -102,6 +112,7 @@ public class GameServer extends Thread {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        System.out.println("MESSAGE SENT");
     }
 
     private void removeClient(InetAddress address, int port) {
@@ -111,10 +122,12 @@ public class GameServer extends Thread {
     private static class Client {
         private final InetAddress address;
         private final int port;
+        private final String name;
 
-        public Client(InetAddress address, int port) {
+        public Client(InetAddress address, int port, String name) {
             this.address = address;
             this.port = port;
+            this.name = name;
         }
 
         public InetAddress getAddress() {
@@ -124,5 +137,7 @@ public class GameServer extends Thread {
         public int getPort() {
             return port;
         }
+
+        public String getName() {return name;}
     }
 }
