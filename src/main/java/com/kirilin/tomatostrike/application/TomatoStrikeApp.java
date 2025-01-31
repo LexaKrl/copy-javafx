@@ -1,4 +1,4 @@
-package com.kirilin.tomatostrike;
+package com.kirilin.tomatostrike.application;
 
 import com.kirilin.tomatostrike.util.SceneLoader;
 import javafx.application.Application;

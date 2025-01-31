@@ -18,6 +18,7 @@ public class GameClient extends Thread {
         gc.start();
         System.out.println("Client started");
         gc.send(Protocol.CONNECT.getBytes(StandardCharsets.UTF_8));
+        gc.send((Protocol.POSITION + ":216:11").getBytes(StandardCharsets.UTF_8));
     }
 
     public GameClient(){

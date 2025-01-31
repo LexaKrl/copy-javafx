@@ -5,11 +5,11 @@ import lombok.Getter;
 @Getter
 public class Protocol {
 
-    public static final String ANGLE = "ANGLE";
-    public static final String POSITION = "POSITION";
-    public static final String SHOOT = "SHOOT";
+    public static final String ANGLE = "ANGLE:%s:%s";
+    public static final String POSITION = "POSITION:%s:%s:%s";
+    public static final String SHOOT = "SHOOT:";
     public static final String DEATH = "DEATH";
-    public static final String RESTART = "RESTART";
+    public static final String RESTART_ROUND = "RESTART_ROUND";
     public static final String START = "START";
     public static final String END = "END";
 
