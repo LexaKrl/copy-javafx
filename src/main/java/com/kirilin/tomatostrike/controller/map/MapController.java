@@ -3,10 +3,10 @@ package com.kirilin.tomatostrike.controller.map;
 import com.kirilin.tomatostrike.controller.*;
 import com.kirilin.tomatostrike.entity.Bullet;
 import com.kirilin.tomatostrike.entity.Player;
-import com.kirilin.tomatostrike.entity.Side;
 import com.kirilin.tomatostrike.net.*;
 import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -39,7 +39,7 @@ public class MapController implements GameClientListener {
     private Pane overlayPane, mapPane, ctSpawn, tSpawn;
 
     @FXML
-    private Label centerLabel;
+    private Label roundLabel;
 
     @FXML
     private ScrollPane scrollPane;
@@ -210,26 +210,17 @@ public class MapController implements GameClientListener {
 
         System.exit(0);
     }
-}
-    /*public void showMessage(String message) {
+
+    public void showMessage(String message) {
         Platform.runLater(() -> {
-            Label messageLabel = new Label(message);
-            messageLabel.setStyle("-fx-background-color: rgba(0,0,0,0.7); -fx-text-fill: white; -fx-font-size: 24px; "
-                    + "-fx-padding: 10px; -fx-alignment: center;");
-
-            overlayPane.getChildren().add(messageLabel); // Add before calculating size
-
-            // Use Platform.runLater again to make sure layout updates before positioning
-            Platform.runLater(() -> {
-                messageLabel.setLayoutX((overlayPane.getWidth() - messageLabel.getWidth()) / 2);
-                messageLabel.setLayoutY((overlayPane.getHeight() - messageLabel.getHeight()) / 2);
-            });
-
-            // Remove label after 3 seconds
-            new Timeline(new KeyFrame(Duration.seconds(3), e -> {
-                overlayPane.getChildren().remove(messageLabel);
-            })).play();
+            roundLabel.setText(message);
+            roundLabel.setVisible(true);
+            roundLabel.toFront();
         });
+
+        Platform.runLater(() -> roundLabel.setVisible(false));
         System.out.println("Showing message");
-    }*/
+    }
+}
+
 

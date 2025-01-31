@@ -41,7 +41,7 @@ public class GameManager {
     public void startNewRound() {
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
 
-        /*mapController.showMessage("Round " + currentRound + " started!");*/
+        mapController.showMessage("Round " + currentRound + " started!");
         pause.setOnFinished(event -> {
             if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
                 endGame();
@@ -70,14 +70,14 @@ public class GameManager {
         if (allTerroristsDead) {
             ctRoundsWon++;
 
-            /*mapController.showMessage("Round " + currentRound + " ended!");*/
+            mapController.showMessage("Round " + currentRound + " ended!");
 
             System.out.println("Counter-Terrorists win the round!");
             restartRound();
         } else if (allCounterTerroristsDead) {
             tRoundsWon++;
 
-            /*mapController.showMessage("Terrorists win the round!");*/
+            mapController.showMessage("Terrorists win the round!");
 
             System.out.println("Terrorists win the round!");
             restartRound();
@@ -98,12 +98,12 @@ public class GameManager {
     private void endGame() {
         if (ctRoundsWon > tRoundsWon) {
 
-            /*mapController.showMessage("Counter-Terrorists win the match!");*/
+            mapController.showMessage("Counter-Terrorists win the match!");
 
             System.out.println("Counter-Terrorists win the match!");
         } else {
 
-            /*mapController.showMessage("Terrorists win the match!");*/
+            mapController.showMessage("Terrorists win the match!");
 
             System.out.println("Terrorists win the match!");
         }

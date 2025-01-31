@@ -85,6 +85,7 @@
             </ImageView>
             <Pane fx:id="ctSpawn" layoutX="305.0" layoutY="155.0" prefHeight="200.0" prefWidth="200.0" />
             <Pane fx:id="tSpawn" layoutX="3414.0" layoutY="3713.0" prefHeight="200.0" prefWidth="200.0" />
+            <Label fx:id="roundLabel" layoutX="100" layoutY="50" text="Раунд начался!" visible="false"/>
         </Pane>
     </content>
 </ScrollPane>
