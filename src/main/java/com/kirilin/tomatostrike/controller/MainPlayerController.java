@@ -30,7 +30,7 @@ public class MainPlayerController {
     MapController mapController;
 
     private long lastSentTime = 0;
-    private static final long SEND_INTERVAL = 50;
+    private static final long SEND_INTERVAL = 25;
 
 
     public MainPlayerController(Pane mapPane, List<Rectangle> walls, MapController mapController) {
