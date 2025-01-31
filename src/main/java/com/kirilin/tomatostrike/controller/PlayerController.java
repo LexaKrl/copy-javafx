@@ -1,6 +1,7 @@
 package com.kirilin.tomatostrike.controller;
 
 import com.kirilin.tomatostrike.entity.Player;
+import com.kirilin.tomatostrike.entity.Side;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -17,7 +18,6 @@ import java.util.Objects;
 @Setter
 public class PlayerController {
 
-    private static final int PLAYER_SPEED = 5;
     private static final double COUNTER_TERRORIST_POINT_X = 305;
     private static final double COUNTER_TERRORIST_POINT_Y = 155;
     private static final double TERRORIST_POINT_X = 3414;
@@ -38,54 +38,6 @@ public class PlayerController {
         this.mapPane = mapPane;
     }
 
-    protected void movePlayer() {
-        if (player == null || !player.isAlive() || image == null) return;
-
-        double newX = image.getLayoutX();
-        double newY = image.getLayoutY();
-
-        if (right) { newX += PLAYER_SPEED; }
-        if (left) { newX -= PLAYER_SPEED; }
-        if (up) { newY -= PLAYER_SPEED; }
-        if (down) { newY += PLAYER_SPEED; }
-
-        newX = Math.max(0, Math.min(mapPane.getWidth() - image.getFitWidth(), newX));
-        newY = Math.max(0, Math.min(mapPane.getHeight() - image.getFitHeight(), newY));
-
-        Rectangle shape = new Rectangle(newX, newY, image.getFitWidth(), image.getFitHeight());
-
-        if (!checkCollision(shape)) {
-            image.setLayoutX(newX);
-            image.setLayoutY(newY);
-        }
-    }
-
-    private boolean checkCollision(Rectangle shape) {
-        for (Rectangle wall : walls) {
-            if (shape.getBoundsInParent().intersects(wall.getBoundsInParent())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void handleKeyPressed(KeyEvent event) {
-        switch (event.getCode()) {
-            case W -> up = true;
-            case S -> down = true;
-            case A -> left = true;
-            case D -> right = true;
-        }
-    }
-
-    public void handleKeyReleased(KeyEvent event) {
-        switch (event.getCode()) {
-            case W -> up = false;
-            case S -> down = false;
-            case A -> left = false;
-            case D -> right = false;
-        }
-    }
 
     public void spawn(Player player) {
         try {
@@ -137,19 +89,5 @@ public class PlayerController {
         player.getView().setId(player.getNickname() + "DeadView");
 
         gameManager.checkRoundEnd();
-    }
-
-    public void handleMouseMovement(MouseEvent event) {
-        if (image == null) return;
-
-        double mouseX = event.getX();
-        double mouseY = event.getY();
-
-        double playerX = image.getLayoutX() + image.getFitWidth() / 2;
-        double playerY = image.getLayoutY() + image.getFitHeight() / 2;
-
-        double angle = Math.toDegrees(Math.atan2(mouseY - playerY, mouseX - playerX));
-
-        image.setRotate(angle);
     }
 }

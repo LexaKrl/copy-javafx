@@ -1,13 +1,11 @@
 package com.kirilin.tomatostrike.controller.map;
 
-import com.kirilin.tomatostrike.controller.BulletController;
-import com.kirilin.tomatostrike.controller.GameLoop;
-import com.kirilin.tomatostrike.controller.GameManager;
-import com.kirilin.tomatostrike.controller.PlayerController;
+import com.kirilin.tomatostrike.controller.*;
 import com.kirilin.tomatostrike.entity.Bullet;
 import com.kirilin.tomatostrike.entity.Player;
 import com.kirilin.tomatostrike.entity.Side;
 import com.kirilin.tomatostrike.net.GameClient;
+import com.kirilin.tomatostrike.net.PlayerInfo;
 import com.kirilin.tomatostrike.net.PlayerInitializer;
 import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.fxml.FXML;
@@ -53,6 +51,7 @@ public class MapController {
 
     PlayerController playerController;
     BulletController bulletController;
+    MainPlayerController mainPlayerController;
     GameManager gameManager;
     PlayerInitializer playerInitializer;
 
@@ -65,8 +64,9 @@ public class MapController {
         playerController = new PlayerController(walls, mapPane);
         bulletController = new BulletController(mapPane, bullets, walls, players);
         bulletController.setPlayerController(playerController);
+        mainPlayerController = new MainPlayerController(mapPane, walls, this);
 
-        gameLoop = new GameLoop(this, playerController, bulletController);
+        gameLoop = new GameLoop(this, mainPlayerController, bulletController);
         gameManager = new GameManager(playerController, this);
 
         playerController.setGameManager(gameManager);
@@ -98,18 +98,21 @@ public class MapController {
         initializeGame();
 
         gameManager.startNewRound();
-
-        playerController.setPlayer(mainPlayer);
-        playerController.setImage(mainPlayer.getView());
-        playerController.spawn(mainPlayer);
-
         System.out.println("Game successfully started");
     }
 
     private void initializeGame() {
-        mainPlayer = playerInitializer.initializeMainPlayer();
+        PlayerInfo mainPlayerInfo = playerInitializer.getMainPlayerInfo();
         players = playerInitializer.initializePlayers();
         players.add(new Player(Side.TERRORIST, "ter"));
+
+        mainPlayer = players.stream()
+                .filter(p -> p.getNickname().equals(mainPlayerInfo.getName()))
+                .findFirst()
+                .orElse(null);
+
+        mainPlayerController.setPlayer(mainPlayer);
+        mainPlayerController.setImage(mainPlayer.getView());
 
         gameManager.setPlayers(players);
         gameManager.defineSides();
@@ -125,16 +128,16 @@ public class MapController {
 
     @FXML
     private void handleKeyPressed(KeyEvent event) {
-        playerController.handleKeyPressed(event);
+        mainPlayerController.handleKeyPressed(event);
     }
 
     @FXML
     private void handleKeyReleased(KeyEvent event) {
-        playerController.handleKeyReleased(event);
+        mainPlayerController.handleKeyReleased(event);
     }
 
     public void handleMouseMovement(MouseEvent event) {
-        playerController.handleMouseMovement(event);
+        mainPlayerController.handleMouseMovement(event);
     }
 
     private void handleOnMouseClicked(MouseEvent mouseEvent) {

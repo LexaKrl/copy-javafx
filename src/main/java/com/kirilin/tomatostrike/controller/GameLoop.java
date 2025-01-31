@@ -5,19 +5,19 @@ import javafx.animation.AnimationTimer;
 
 public class GameLoop extends AnimationTimer {
 
-    PlayerController playerController;
+    MainPlayerController mainPlayerController;
     BulletController bulletController;
     MapController mapController;
 
-    public GameLoop(MapController mapController, PlayerController playerController, BulletController bulletController) {
-        this.playerController = playerController;
+    public GameLoop(MapController mapController, MainPlayerController mainPlayerController, BulletController bulletController) {
+        this.mainPlayerController = mainPlayerController;
         this.bulletController = bulletController;
         this.mapController = mapController;
     }
 
     @Override
     public void handle(long l) {
-        playerController.movePlayer();
+        mainPlayerController.movePlayer();
         bulletController.updateBullets();
         mapController.updateViewport();
     }

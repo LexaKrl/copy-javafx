@@ -41,7 +41,6 @@ public class GameManager {
 
         /*mapController.showMessage("Round " + currentRound + " started!");*/
 
-
         if (ctRoundsWon >= roundsToWin || tRoundsWon >= roundsToWin) {
             endGame();
             return;
