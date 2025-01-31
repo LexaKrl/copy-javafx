@@ -46,22 +46,22 @@ public class GameClient extends Thread {
 
     @Override
     public void run() {
-        while (!socket.isClosed()) {
-            byte[] data = new byte[512];
-            DatagramPacket packet = new DatagramPacket(data, data.length);
-            System.out.println("Packet received");
-            try {
-                socket.receive(packet);
+        try {
+            while (!socket.isClosed()) {
+                byte[] data = new byte[512];
+                DatagramPacket packet = new DatagramPacket(data, data.length);
+                System.out.println("Waiting for packet...");
+
+                socket.receive(packet); // Здесь будет IOException после закрытия сокета
                 String message = new String(packet.getData(), 0, packet.getLength());
 
                 if (listener != null) {
                     listener.onMessageReceived(message);
-                    System.out.println("Start handling message");
+                    System.out.println("Message received: " + message);
                 }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
             }
-            System.out.println("Server: " + new String(packet.getData(), 0, packet.getLength()));
+        } catch (IOException e) {
+            System.out.println("Client stopped.");
         }
     }
 
@@ -76,7 +76,10 @@ public class GameClient extends Thread {
     }
 
     public void stopClient() {
-        socket.close();
+        if (socket != null && !socket.isClosed()) {
+            socket.close();
+        }
+        interrupt();
         System.out.println("Client disconnected.");
     }
 }

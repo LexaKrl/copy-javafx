@@ -8,6 +8,7 @@ import com.kirilin.tomatostrike.net.*;
 import com.kirilin.tomatostrike.protocol.Protocol;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -121,6 +122,10 @@ public class MapController implements GameClientListener {
         playerController.setPlayers(players);
         playerController.setPlayer(mainPlayer);
 
+        mapPane.getScene().getWindow().setOnCloseRequest(event -> {
+            stopGame();
+        });
+
         bulletController.setPlayers(players);
         gameManager.setPlayers(players);
         gameManager.defineSides();
@@ -152,9 +157,6 @@ public class MapController implements GameClientListener {
         mainPlayerController.handleMouseMovement(event);
     }
 
-   /* private void handleOnMouseClicked(MouseEvent mouseEvent) {
-        bulletController.shoot(mainPlayer);
-    }*/
 
     private boolean isShooting = false;
 
@@ -175,14 +177,17 @@ public class MapController implements GameClientListener {
         if (mainPlayer == null) return;
         ImageView image = mainPlayer.getView();
 
-        double viewportX = image.getLayoutX() - ((double) VIEWPORT_WIDTH / 2);
-        double viewportY = image.getLayoutY() - ((double) VIEWPORT_HEIGHT / 2);
+        double centerX = image.getLayoutX() + image.getFitWidth() / 2;
+        double centerY = image.getLayoutY() + image.getFitHeight() / 2;
+
+        double viewportX = centerX - (VIEWPORT_WIDTH / 2);
+        double viewportY = centerY - (VIEWPORT_HEIGHT / 2);
 
         viewportX = Math.max(0, Math.min(mapPane.getWidth() - VIEWPORT_WIDTH, viewportX));
         viewportY = Math.max(0, Math.min(mapPane.getHeight() - VIEWPORT_HEIGHT, viewportY));
 
-        scrollPane.setHvalue(viewportX / (mapPane.getWidth() - VIEWPORT_WIDTH));
-        scrollPane.setVvalue(viewportY / (mapPane.getHeight() - VIEWPORT_HEIGHT));
+        scrollPane.setHvalue(viewportX / (mapPane.getWidth() - VIEWPORT_WIDTH) * scrollPane.getHmax());
+        scrollPane.setVvalue(viewportY / (mapPane.getHeight() - VIEWPORT_HEIGHT) * scrollPane.getVmax());
     }
 
     public void clearMap() {
@@ -192,6 +197,18 @@ public class MapController implements GameClientListener {
     @Override
     public void onMessageReceived(String message) {
         MessageHandler.updateGameMessages(this, message);
+    }
+
+    public void stopGame() {
+        System.out.println("Closing game...");
+
+        if (gameClient != null) {
+            gameClient.stopClient();
+        }
+
+        Platform.exit();
+
+        System.exit(0);
     }
 }
     /*public void showMessage(String message) {
